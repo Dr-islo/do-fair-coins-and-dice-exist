@@ -1,4 +1,4 @@
-# Do Fair Coins and Dice Exist?
+# Do Fair Coins and Dice Exist??
 
 A small study of whether real coins and dice behave as probability theory predicts. The simulator tosses a 3D coin or die, records real trials beside simulated ones, and tests both for fairness.
 
