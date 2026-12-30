@@ -1,0 +1,12 @@
+# Do Fair Coins and Dice Exist?
+
+A small study of whether real coins and dice behave as probability theory predicts. The simulator tosses a 3D coin or die, records real trials beside simulated ones, and tests both for fairness.
+
+| Folder | What is in it |
+|---|---|
+| [Version 1](Version%201) | First simulator: 3D coin and die, library, tests, error rates, Excel and CSV export |
+| [Version 2](Version%202) | Adds the 1948 one pice coin, coin rain (up to 100 at once) and mouse rotation |
+
+To run it, open a terminal in the Version 2 folder and type `python3 app.py`. It needs Python 3.8 or newer and nothing else.
+
+Written with the help of an AI tool (Claude).
