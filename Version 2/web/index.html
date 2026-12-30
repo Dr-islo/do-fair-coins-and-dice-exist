@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Coin and Die Simulator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ui.js"></script>
+</head>
+<body>
+<main>
+  <section class="theatre" aria-label="3D stage">
+    <div id="stage" tabindex="0" role="group" aria-label="3D view. Drag or use the arrow keys to turn it."></div>
+    <p class="hint">Drag to rotate, scroll to zoom</p>
+    <div class="stage-options">
+      <label><input type="checkbox" id="cinematic" checked> Cinematic</label>
+      <label><input type="checkbox" id="sound" checked> Sound</label>
+    </div>
+    <p id="result" role="status"></p>
+    <div class="bar a"></div><div class="bar b"></div>
+  </section>
+
+  <section class="controls" aria-label="Controls">
+    <div class="throw">
+      <div class="switch" role="group" aria-label="Object">
+        <button data-object="coin" aria-pressed="true">Coin</button>
+        <button data-object="die" aria-pressed="false">Die</button>
+      </div>
+      <label><span id="many-label">Coins at once</span> <input id="many" type="number" min="1" max="100" value="1"></label>
+      <button id="throw" class="main">Toss coin</button>
+    </div>
+    <form id="simulate">
+      <label>Number of times <input id="n" type="number" min="1" max="100000" value="10000" required></label>
+      <label>Seed <input id="seed" type="number" min="0" max="1000000000" value="301" required title="The same seed repeats the same run"></label>
+      <button class="second">Simulate</button>
+    </form>
+    <div class="fairness">
+      <label>Fairness <select id="fair"><option value="fair">Fair</option><option value="biased">Biased</option></select></label>
+      <span id="bias" hidden>
+        <label>Side <select id="side"></select></label>
+        <label>Probability <input id="p" type="number" min="0.01" max="0.99" step="0.01" value="0.6"></label>
+      </span>
+    </div>
+  </section>
+
+  <aside>
+    <nav role="tablist">
+      <button role="tab" data-tab="library" aria-selected="true">Library</button>
+      <button role="tab" data-tab="results" aria-selected="false">Results</button>
+      <button role="tab" data-tab="real" aria-selected="false">Real trials</button>
+      <button role="tab" data-tab="errors" aria-selected="false">Error rates</button>
+    </nav>
+    <p id="message" role="alert"></p>
+
+    <div id="library" class="tab">
+      <div class="row"><h1>Library</h1><a class="link" href="/api/export.xlsx" download>Export all to Excel</a></div>
+      <div class="columns"><div id="col-coin"></div><div id="col-die"></div></div>
+    </div>
+
+    <div id="results" class="tab" hidden>
+      <h1>Results</h1>
+      <div class="fields">
+        <label class="grow">Data <select id="source"></select></label>
+        <label>Significance level <select id="alpha"><option>0.10</option><option selected>0.05</option><option>0.01</option></select></label>
+      </div>
+      <div id="analysis"></div>
+    </div>
+
+    <div id="real" class="tab" hidden>
+      <h1>Real trials</h1>
+      <p>Throw a real coin or die, then record what you saw. These stay separate from simulated throws.</p>
+      <div class="fields">
+        <label>Object <select id="real-object"><option value="coin">Coin</option><option value="die">Die</option></select></label>
+        <label>Drop height (cm) <input id="height" type="number" min="1" max="500" step="any"></label>
+        <label class="grow">Thrown by <input id="thrower" maxlength="60"></label>
+      </div>
+      <div id="record"></div>
+      <div id="real-list"></div>
+    </div>
+
+    <div id="errors" class="tab" hidden>
+      <h1>Error rates</h1>
+      <p>Repeats a whole experiment many times and counts how often the test rejects fairness. Set Coin or Die and Fair or Biased in the controls.</p>
+      <form id="error-form" class="fields">
+        <label>Trials per experiment <input id="en" type="number" min="10" max="2000" value="200" required></label>
+        <label>Experiments <input id="er" type="number" min="100" max="10000" value="2000" required></label>
+        <label>Significance level <select id="ea"><option>0.10</option><option selected>0.05</option><option>0.01</option></select></label>
+        <button class="second">Run experiments</button>
+      </form>
+      <div id="error-list"></div>
+    </div>
+  </aside>
+</main>
+<div id="tip" hidden></div>
+</body>
+</html>
